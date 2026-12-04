@@ -1,0 +1,29 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+
+# Development tools
+.pytest_cache/
+.ruff_cache/
+.coverage
+
+# Environment variables and credentials
+.env
+.env.*
+!.env.example
+secrets/
+credentials/
+.dlt/secrets.toml
+
+# Generated data
+/data/generated/
+
+# dbt
+/dbt/target/
+/dbt/logs/
+/dbt/dbt_packages/
+/dbt/profiles.yml
+
+# Airflow
+/airflow/logs/
