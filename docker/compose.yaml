@@ -1,0 +1,31 @@
+name: customer-revenue-analytics
+
+services:
+  commerce-db:
+    image: postgres:17-alpine
+
+    environment:
+      POSTGRES_DB: ${COMMERCE_DB_NAME}
+      POSTGRES_USER: ${COMMERCE_DB_USER}
+      POSTGRES_PASSWORD: ${COMMERCE_DB_PASSWORD}
+
+    ports:
+      - "127.0.0.1:${COMMERCE_DB_HOST_PORT:-5433}:5432"
+
+    volumes:
+      - commerce_postgres_data:/var/lib/postgresql/data
+      - ../source_systems/commerce_db/init:/docker-entrypoint-initdb.d:ro
+
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "pg_isready -h 127.0.0.1 -U $$POSTGRES_USER -d $$POSTGRES_DB"
+        ]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+
+volumes:
+  commerce_postgres_data:
