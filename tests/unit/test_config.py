@@ -12,6 +12,7 @@ def test_default_config():
     assert config.seed == 42
     assert config.customers == 3000
     assert config.orders == 15000
+    assert config.products == 50
 
 
 @pytest.mark.parametrize(

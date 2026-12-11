@@ -13,6 +13,7 @@ class GeneratorConfig(BaseModel):
     seed: int = Field(default=42, ge=0)
     customers: int = Field(default=3000, gt=0)
     orders: int = Field(default=15000, ge=0)
+    products: int = Field(default=50, gt=0)
 
     as_of: AwareDatetime = datetime(2026, 12, 1, tzinfo=timezone.utc)
 
