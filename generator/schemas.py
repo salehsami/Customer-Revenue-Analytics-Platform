@@ -1,5 +1,5 @@
 from decimal import Decimal
-from typing import Literal, Annotated
+from typing import Annotated, Literal
 from uuid import UUID
 
 from pydantic import AwareDatetime, BaseModel, Field
